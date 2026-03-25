@@ -1,0 +1,53 @@
+<h1>Product Catalog</h1>
+
+<form class="filters" #filterForm="ngForm" (ngSubmit)="onSubmitClicked()">
+  <div class="form-group">
+    <label for="category">Category : </label>
+    <select name="category" id="category" [(ngModel)]="selectedCategory">
+      <option value="">All Categories</option>
+
+      @for (category of productCategories; track $index) {
+        <option [value]="category">{{ category }}</option>
+      } @empty {
+        <option disabled>No categories found...</option>
+      }
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="searchTerm">Search by product name: </label>
+    <input
+      type="text"
+      id="searchTerm"
+      name="searchTerm"
+      placeholder="Enter product name"
+      [(ngModel)]="searchTerm"
+    />
+  </div>
+  <button type="submit">Apply Filters</button>
+  <button type="reset" (click)="onClearClicked()">Clear Filters</button>
+</form>
+
+@if (!selectedCategory && !searchTerm) {
+  <p>Tip: Use filters to narrow down the Search</p>
+}
+
+<div class="grid">
+  <!-- to show all products -->
+  <!-- @for(prod of products; track prod.id){ -->
+  <!-- show only filtered products -->
+  @for (prod of filteredProducts(); track prod.id) {
+    <div class="card">
+      <h3 class="product-title">{{ prod.title }}</h3>
+      <div class="image-container">
+        <img [src]="prod.thumbnail" alt="{{ prod.title }}" />
+      </div>
+      <p class="price-label">Price:</p>
+      <p class="price">{{ prod.price | currency }}</p>
+
+      <p class="rating">Rating: {{ prod.rating }} ⭐️</p>
+      <p class="category">Category: {{ prod.category }}</p>
+    </div>
+  } @empty {
+    <h2 class="empty">No Matching products found!</h2>
+  }
+</div>
